@@ -2149,4 +2149,18 @@ var _okBack=errBack; errBack=function(){
 };
 </script>
 
+<!-- ===================================================================
+     BỔ SUNG 23/12/2026 (16:17) · Trường Kiểm soát chỉ cho chọn 1 (Hieu 23/12)
+     - Đài trạm / Ngoại vi giữ nguyên dạng checkbox nhưng chọn 1: tick ô này thì ô kia tự bỏ tick.
+     - Luôn có đúng 1 ô được chọn: chạm lại ô đang tick thì giữ nguyên (mặc định Ngoại vi như cũ).
+     - "Đã xử lý khắc phục" vẫn là checkbox bật/tắt bình thường.
+     Khối override: không sửa code phía trên.
+     =================================================================== -->
+<script>
+var _ksCb=pfCb; pfCb=function(id){
+  if(id==='pf-dt'||id==='pf-nvi'){['pf-dt','pf-nvi'].forEach(function(x){g(x).classList.toggle('on',x===id);});return;}
+  _ksCb(id);
+};
+</script>
+
 </body></html>
